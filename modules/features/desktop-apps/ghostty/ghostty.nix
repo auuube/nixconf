@@ -1,5 +1,5 @@
 { self, ... }: {
-  flake.modules.nixos.ghostty = { config, pkgs, ... }: {
+  flake.modules.nixos.desktop-apps = { config, pkgs, ... }: {
     environment.systemPackages = with pkgs; [ ghostty ];
   };
 }

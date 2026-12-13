@@ -27,17 +27,6 @@ in
 {
   flake.lib.tmpfiles = import ../../lib/tmpfiles.nix;
 
-  flake.modules.nixos.base = {
-    system.stateVersion = "26.11";
-
-    nix.settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-
-    programs.nix-ld.enable = true;
-  };
-
   flake.nixosConfigurations = lib.genAttrs [
     "L380"
     "dawn"

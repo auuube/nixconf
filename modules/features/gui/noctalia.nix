@@ -1,7 +1,7 @@
 { inputs, ... }:
 
 {
-  flake.modules.nixos.noctalia-shell = {
+  flake.modules.nixos.noctalia = {
     imports = [ inputs.noctalia.nixosModules.default ];
 
     programs.noctalia = {

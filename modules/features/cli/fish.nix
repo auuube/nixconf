@@ -1,7 +1,7 @@
 { config, ... }:
 
 {
-  flake.modules.nixos.fish = { pkgs, ... }: {
+  flake.modules.nixos.cli = { pkgs, ... }: {
     programs.fish = {
       enable = true;
 

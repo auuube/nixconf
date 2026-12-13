@@ -16,6 +16,9 @@
     umbriel.url = "github:noctalia-dev/umbriel";
     noctalia.url = "github:noctalia-dev/noctalia";
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
+
+    luciole.url = "github:noctalia-dev/luciole";
+    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";

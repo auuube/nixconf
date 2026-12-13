@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.starship = {
+  flake.modules.nixos.cli = {
     programs.starship = {
       enable = true;
       enableFishIntegration = true;

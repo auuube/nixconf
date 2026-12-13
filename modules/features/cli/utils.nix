@@ -1,11 +1,16 @@
 {
-  flake.modules.nixos.cli-utils = { pkgs, ... }: {
+  flake.modules.nixos.cli = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       fzf
       fishPlugins.fzf-fish
-      eza
       ripgrep
-      lazygit
+      eza
+      unzip
+      unrar
     ];
+    programs.zoxide = {
+      enable = true;
+      enableFishIntegration = true;
+    };
   };
 }

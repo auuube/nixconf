@@ -18,7 +18,7 @@
       email = "kommanatch@gmail.com";
     };
 
-    flake.modules.nixos.base = {
+    flake.modules.nixos.user = {
       users.users.${config.user.username} = {
         isNormalUser = true;
         extraGroups = [

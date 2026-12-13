@@ -2,28 +2,23 @@
 
 {
   imports = with features; [
-    base
     limine
-    disko
+    cli
+    desktop-apps
+    noctalia-greeter
+    noctalia
+    umbriel
+    flatpak
+    fonts
+    git
+    nvim
     intel
     audio
     bluetooth
-    cachix
-    flatpak
+    disko
     networkmanager
-    nh
-    xdg
+    nix
+    user
     zram
-    ghostty
-    noctalia-greeter
-    noctalia-shell
-    umbriel
-    zen
-    fish
-    nvim
-    starship
-    cli-utils
-    zoxide
-    git
   ];
 }
