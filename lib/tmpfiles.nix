@@ -1,42 +1,23 @@
-{ user, links }:
-{ lib, ... }:
+{ config, lib, ... }:
 
-let
-  isComponent =
-    name:
-    !(builtins.elem name [
-      ""
-      "."
-      ".."
-    ])
-    && !(lib.hasInfix "/" name);
-
-  destinations = map (
-    path:
-    if builtins.all isComponent (lib.splitString "/" path) then
-      path
-    else
-      throw "tmpfiles.nix: expected a home-relative path, got ${builtins.toJSON path}"
-  ) (builtins.attrNames links);
-
-  # Keep the symlink target stable across generations so `L` never needs to overwrite it.
-  etcPath = path: "nixconf/dotfiles/${user}/${path}";
-
-  escape =
-    builtins.replaceStrings
-      [ "\\" "\"" "%" "\n" "\r" "\t" ]
-      [ "\\\\" "\\\"" "%%" "\\n" "\\r" "\\t" ];
-in
-assert lib.assertMsg (isComponent user) "tmpfiles.nix: expected a user name";
 {
-  environment.etc = builtins.listToAttrs (
-    map (path: {
-      name = etcPath path;
-      value.source = links.${path};
-    }) destinations
-  );
+  flake.tmpfiles =
+    {
+      user ? config.user.username,
+      group ? "users",
+    }:
+    links:
+    let
+      home = "/home/${user}";
+      esc = lib.replaceStrings [ "%" ] [ "%%" ];
+      quote = s: ''"${lib.escape [ ''"'' ''\'' ] (esc s)}"'';
 
-  systemd.user.tmpfiles.users.${user}.rules = map (
-    path: ''L "%h/${escape path}" - - - - ${escape "/etc/${etcPath path}"}''
-  ) destinations;
+      # every directory between $HOME and `dir`, outermost first
+      dirsUp = dir: lib.optionals (lib.hasPrefix "${home}/" dir) (dirsUp (dirOf dir) ++ [ dir ]);
+      dirs = lib.unique (lib.concatMap (link: dirsUp (dirOf link)) (lib.attrNames links));
+    in
+    map (d: "d ${quote d} - ${user} ${group} -") dirs
+    ++ lib.mapAttrsToList (
+      link: target: "L+ ${quote link} - ${user} ${group} - ${esc "${target}"}"
+    ) links;
 }

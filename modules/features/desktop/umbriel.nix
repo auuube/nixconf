@@ -1,7 +1,7 @@
 { inputs, ... }:
 
 {
-  flake.modules.nixos.umbriel = { pkgs, ... }: {
+  flake.modules.nixos.desktop = { pkgs, ... }: {
     imports = [ inputs.umbriel.nixosModules.default ];
 
     programs = {

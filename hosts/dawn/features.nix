@@ -4,10 +4,8 @@
   imports = with features; [
     limine
     cli
+    desktop
     desktop-apps
-    noctalia-greeter
-    noctalia
-    umbriel
     flatpak
     fonts
     git

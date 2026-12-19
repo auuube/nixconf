@@ -1,7 +1,7 @@
 { inputs, ... }:
 
 {
-  flake.modules.nixos.noctalia-greeter = { pkgs, ... }: {
+  flake.modules.nixos.desktop = { pkgs, ... }: {
     imports = [ inputs.noctalia-greeter.nixosModules.default ];
 
     services.displayManager.noctalia-greeter = {

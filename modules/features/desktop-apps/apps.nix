@@ -6,6 +6,7 @@
       vicinae
       nautilus
       loupe
+      equibop
 
       inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
     ];

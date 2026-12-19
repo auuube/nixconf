@@ -25,8 +25,6 @@ let
     };
 in
 {
-  flake.lib.tmpfiles = import ../../lib/tmpfiles.nix;
-
   flake.nixosConfigurations = lib.genAttrs [
     "L380"
     "dawn"
